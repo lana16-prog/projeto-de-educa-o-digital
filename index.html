@@ -1,0 +1,309 @@
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombra & Veludo - Blog de Maquiagem Gótica</title>
+    <style>
+        /* Importação de fontes do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+        /* Variáveis de Cores e Estilos */
+        :root {
+            --bg-principal: #0d0b0e;
+            --bg-card: #161219;
+            --bg-card-hover: #1f1a24;
+            --texto-principal: #e0d8e3;
+            --texto-secundario: #a395a8;
+            --roxo-gotico: #6b2d5c;
+            --roxo-vibrante: #9b4282;
+            --vermelho-sangue: #8b0000;
+            --borda-suave: #2a2230;
+            --borda-destaque: #4a2140;
+            --sombra-card: 0 10px 25px rgba(0, 0, 0, 0.7);
+            --glow-roxo: 0 0 15px rgba(155, 66, 130, 0.3);
+        }
+
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-principal);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(107, 45, 92, 0.15), transparent 70%),
+                radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.1), transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #050406 0%, var(--bg-principal) 100%);
+            border-bottom: 1px solid var(--borda-suave);
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--roxo-vibrante), transparent);
+        }
+
+        .site-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(155, 66, 130, 0.6), 0 0 40px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .site-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--texto-secundario);
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        /* Container Principal */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* Postagens */
+        .post {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borda-suave);
+            border-radius: 8px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--roxo-gotico), var(--vermelho-sangue));
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .post:hover {
+            border-color: var(--borda-destaque);
+            box-shadow: var(--sombra-card), var(--glow-roxo);
+            transform: translateY(-3px);
+        }
+
+        .post:hover::before {
+            opacity: 1;
+        }
+
+        .post-header {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--borda-suave);
+            padding-bottom: 15px;
+        }
+
+        .post-tag {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--roxo-vibrante);
+            background: rgba(155, 66, 130, 0.1);
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(155, 66, 130, 0.2);
+            margin-bottom: 12px;
+        }
+
+        .post-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #f1ebf5;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+            font-style: italic;
+        }
+
+        .post-content p {
+            margin-bottom: 16px;
+            color: var(--texto-principal);
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        .post-content h3 {
+            font-family: 'Cinzel', serif;
+            color: #d1c2d6;
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+            border-left: 3px solid var(--roxo-vibrante);
+            padding-left: 10px;
+        }
+
+        .post-content ul {
+            margin: 15px 0 20px 20px;
+            color: var(--texto-principal);
+        }
+
+        .post-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: #060507;
+            border-top: 1px solid var(--borda-suave);
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        footer .social-links {
+            margin-top: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+        }
+
+        footer .social-links a {
+            color: var(--roxo-vibrante);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.2s;
+        }
+
+        footer .social-links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px var(--roxo-vibrante);
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .site-title {
+                font-size: 2.1rem;
+            }
+            .post {
+                padding: 22px;
+            }
+            .post-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho do Blog -->
+    <header>
+        <h1 class="site-title">Sombra & Veludo</h1>
+        <p class="site-subtitle">Estética, Arte e a Poesia da Maquiagem Gótica</p>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+
+        <!-- Postagem 1 -->
+        <article class="post">
+            <header class="post-header">
+                <span class="post-tag">Tutorial & Estilo</span>
+                <h2 class="post-title">O Clássico Batom Escuro: Do Vinho ao Preto Perfeito</h2>
+                <p class="post-meta">Publicado em 20 de Agosto de 2026 • Por Raven Noir</p>
+            </header>
+            <div class="post-content">
+                <p>Nenhuma estética gótica está completa sem um tom labial marcante. Seja o vermelho vampírico profundo, o tom de vinho envelhecido ou o inconfundível preto absoluto, a aplicação impecável é o grande segredo para garantir elegância e durabilidade durante toda a noite.</p>
+                
+                <h3>Dicas para a Aplicação Impecável:</h3>
+                <ul>
+                    <li><strong>Esfoliação e Hidratação:</strong> Lábios ressecados evidenciam imperfeições nos batons matte escuros. Esfolie suavemente antes da aplicação.</li>
+                    <li><strong>Contorno Preciso:</strong> Use um lápis labial do mesmo tom ou preto para delimitar as bordas. Isso evita que o produto escorra.</li>
+                    <li><strong>A Camada de Fixação:</strong> Aplique a primeira camada, remova o excesso com um lenço de papel, selando levemente com pó translúcido antes da segunda camada.</li>
+                </ul>
+
+                <p>Experimente misturar um batom vermelho fechado no centro dos lábios com um contorno preto esfumado para criar um efeito ombré dramático e tridimensional.</p>
+            </div>
+        </article>
+
+        <!-- Postagem 2 -->
+        <article class="post">
+            <header class="post-header">
+                <span class="post-tag">Técnicas & Tendências</span>
+                <h2 class="post-title">Olhos Esfumados Dramáticos: A Arte do Smokey Eye Gótico</h2>
+                <p class="post-meta">Publicado em 18 de Agosto de 2026 • Por Morgana Vane</p>
+            </header>
+            <div class="post-content">
+                <p>O <em>smokey eye</em> é uma das técnicas mais icônicas da maquiagem alternativa. Longe de ser apenas uma mancha preta nas pálpebras, o verdadeiro olhar sombrio carrega profundidade, transições sutis e textura.</p>
+                
+                <p>Para construir o visual perfeito, o segredo é a transição de cores. Comece com uma sombra de transição em tom marrom frio, roxo escuro ou bordô no côncavo. Em seguida, aplique a pigmentação preta na pálpebra móvel e esfume pacientemente as bordas.</p>
+
+                <h3>Elementos para Elevar o Visual:</h3>
+                <ul>
+                    <li><strong>Lápis na Linha D'água:</strong> Um lápis preto bem pigmentado e à prova d'água garante o olhar expressivo essencial da estética.</li>
+                    <li><strong>Delineado Gráfico:</strong> Traços afiados e estendidos trazem uma pegada mais moderna ou inspirada no Pós-Punk dos anos 80.</li>
+                    <li><strong>Toque de Luz Obscuro:</strong> Um ponto de iluminação no canto interno com sombra prateada ou roxo metálico cria um contraste hipnotizante.</li>
+                </ul>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Sombra & Veludo - Todos os direitos reservados.</p>
+        <p class="social-links">
+            <a href="#">Instagram</a> • 
+            <a href="#">Pinterest</a> • 
+            <a href="#">YouTube</a>
+        </p>
+    </footer>
+
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Arquivo index.html criado com sucesso!")
